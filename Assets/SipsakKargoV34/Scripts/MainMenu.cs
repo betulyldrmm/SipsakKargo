@@ -50,7 +50,10 @@ namespace SipsakKargo.V34
             Label(main,best>0?$"En yüksek puan: {best}":"Henüz rekor yok — ilk teslimatını yap!",18,gold,new Vector2(0,1),Vector2.one,new Vector2(10,-240),new Vector2(-10,-212));
             MakeButton(main,"OYUNA BAŞLA  (Enter)",mint,ink,new Vector2(-190,170),new Vector2(190,225)).onClick.AddListener(Play);
             MakeButton(main,"NASIL OYNANIR",new Color32(57,78,91,255),white,new Vector2(-190,104),new Vector2(190,156)).onClick.AddListener(()=>ShowHelp(true));
-            MakeButton(main,"ÇIKIŞ",new Color32(57,78,91,255),white,new Vector2(-190,38),new Vector2(190,90)).onClick.AddListener(Quit);
+            var quit=MakeButton(main,"ÇIKIŞ",new Color32(57,78,91,255),white,new Vector2(-190,38),new Vector2(190,90));quit.onClick.AddListener(Quit);
+#if UNITY_WEBGL && !UNITY_EDITOR
+            quit.gameObject.SetActive(false); // Tarayıcıda (itch.io) uygulamadan çıkılamaz.
+#endif
             Label(main,"Betül Yıldırım  •  Mukadder Bölükbaşı — Kırklareli Üniversitesi\nGörsel/ses: Kenney.nl (CC0) • Müzik: Pixabay • Motor/çarpışma: Freesound (lhermanns, kevp888)",13,muted,Vector2.zero,new Vector2(1,0),new Vector2(10,2),new Vector2(-10,34));
 
             help=Rect("Nasıl oynanır",root,new Vector2(.5f,.5f),new Vector2(.5f,.5f),new Vector2(-380,-260),new Vector2(380,270));
@@ -67,6 +70,7 @@ namespace SipsakKargo.V34
                 "• Hedef teslimat alanında aracını durdur ve E ile paketi teslim et.\n"+
                 "• Ödül; kalan süre, paket sağlığı ve çarpışma sayısına göre hesaplanır.\n"+
                 "• Süre biterse görev başarısız olur; görevi depodan tekrar alabilirsin.\n"+
+                "• KAZANMA: 16 teslimatın hepsini tamamla.  KAYBETME: 3 görev başarısız olursa kovulursun.\n"+
                 "• Görevler tamamlandıkça daha uzak mahalleler ve yoğun trafikli rotalar açılır.\n\n"+
                 "KONTROLLER\n"+
                 "W / ↑ : Gaz     S / ↓ : Fren / Geri vites     A D / ← → : Direksiyon\n"+

@@ -10,7 +10,11 @@ namespace SipsakKargo.V34
         // Ana menü sahnesinden "Oyuna Başla" ile gelindiğinde oyun doğrudan başlar.
         public static bool StartImmediately;
         public static GameManager Instance;
-        public enum GameState { MainMenu, Playing, Paused, MissionOffer, DeliverySummary, MissionFailed, Results }
+        public enum GameState { MainMenu, Playing, Paused, MissionOffer, DeliverySummary, MissionFailed, Results, GameOver }
+        // Kaybetme koşulu: GDD'deki gibi süre bitince yalnızca o görev başarısız olur;
+        // ancak toplam MaxFailures görev başarısız olursa oyun kaybedilir (kargo şirketi sürücüyü işten çıkarır).
+        public const int MaxFailures=3;
+        public int RemainingChances=>Mathf.Max(0,MaxFailures-failedDeliveries);
         public GameState State { get; private set; }=GameState.MainMenu;
         public PlayerCarController player;
         public DeliveryManager delivery;
@@ -57,9 +61,13 @@ namespace SipsakKargo.V34
         }
         public void AddReward(int points,int cash){score+=points;money+=cash;completedDeliveries++;}
         public void ShowDeliverySummary(){SetState(GameState.DeliverySummary);}
-        public void MissionFailed(){failedDeliveries++;SetState(GameState.MissionFailed);}
+        public void MissionFailed(){
+            failedDeliveries++;
+            if(failedDeliveries>=MaxFailures){statusMessage="Üç teslimat başarısız oldu.";SaveRecord();SetState(GameState.GameOver);}
+            else SetState(GameState.MissionFailed);
+        }
         public void Finish(){
-            if(State==GameState.Results)return;
+            if(State==GameState.Results||State==GameState.GameOver)return;
             SaveRecord();SetState(GameState.Results);
         }
         void SaveRecord(){
@@ -67,7 +75,7 @@ namespace SipsakKargo.V34
             if(NewRecord){PlayerPrefs.SetInt(BestScoreKey,score);PlayerPrefs.Save();}
         }
         public void ReturnToMenu(){
-            if(State!=GameState.Results&&State!=GameState.MainMenu)SaveRecord();
+            if(State!=GameState.Results&&State!=GameState.GameOver&&State!=GameState.MainMenu)SaveRecord();
             // Ana menü sahnesi build'de varsa ona dön; sahne tek başına açıldıysa sahne içi menüyü göster.
             if(Application.CanStreamedLevelBeLoaded(MenuScene)){Time.timeScale=1;SceneManager.LoadScene(MenuScene);}
             else SetState(GameState.MainMenu);

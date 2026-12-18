@@ -1,6 +1,6 @@
 # Şipşak Kargo
 
-**2D piksel sanat • Yukarıdan görünümlü teslimat ve sürüş oyunu • Unity (Windows PC)**
+**2D piksel sanat • Yukarıdan görünümlü teslimat ve sürüş oyunu • Unity (Windows PC ve tarayıcı / WebGL)**
 
 Şipşak Kargo'da oyuncu bir kargo şirketinde sürücü olarak görev yapar. Dağıtım merkezinden aldığı paketleri şehir trafiğindeki diğer araçlardan kaçınarak farklı adreslere **zamanında** ve **mümkün olduğunca hasarsız** ulaştırmaya çalışır.
 
@@ -13,6 +13,7 @@
 - Tek oyunculu, görev ve ilerleme tabanlı oynanış
 - Yukarıdan görünümlü 2D piksel sanat şehir haritası ve akıcı araç kontrolü
 - Her görev için geri sayım süresi; süre biterse görev başarısız olur ve tekrar alınabilir
+- **Kazanma:** 16 teslimatın hepsini tamamlamak • **Kaybetme:** 3 görevin başarısız olması
 - Çarpma şiddetine göre azalan paket dayanıklılığı; hasar görev sonu ödülünü düşürür
 - Şeritleri takip eden, kavşaklarda dönen ve geçiş önceliğine uyan dinamik trafik
 - Kalan süre, paket sağlığı ve çarpışma sayısına göre puan ve oyun içi para
@@ -28,6 +29,8 @@
 4. **Mini haritayı** ve **yön okunu** takip ederek hedefe git, trafiğe ve binalara çarpmamaya çalış.
 5. Sarı **teslimat noktasında** dur ve **E** ile paketi teslim et.
 6. Görev sonu panelinde teslimat süresini, paket durumunu ve kazandığın ödülü gör, sonraki göreve geç.
+
+**Kazanma ve kaybetme:** 16 teslimatın hepsini yaparsan oyunu kazanırsın. Süre biterse o görev başarısız olur ve depodan tekrar alınabilir; toplam **3 görev başarısız olursa** oyun biter.
 
 ## Kontroller
 
@@ -47,7 +50,7 @@
 **Gereksinimler**
 
 - Unity **6000.6.12f1** (Unity 6), Universal Render Pipeline 2D
-- Windows build için Unity Hub'dan **Windows Build Support** modülü
+- Windows build için **Windows Build Support**, tarayıcı (itch.io) build'i için **WebGL Build Support** modülü (Unity Hub → Installs → Add modules)
 
 **Projeyi açmak**
 
@@ -58,6 +61,12 @@ git clone https://github.com/betulyldrmm/SipsakKargo.git
 1. Unity Hub → **Add project from disk** → `SipsakKargo` klasörünü seç.
 2. İlk açılışta Unity `Library` klasörünü oluşturur; bu birkaç dakika sürebilir.
 3. `Assets/Scenes/MainMenu.unity` sahnesini aç ve **Play**'e bas.
+
+**Tarayıcı (WebGL / itch.io) çıktısı almak**
+
+1. Unity üst menüsünden **Şipşak Kargo → 3 - WebGL Build Al (itch.io)**. Çıktı `Builds/WebGL` klasörüne kaydedilir.
+2. Bu klasörün **içindeki** dosyaları (`index.html`, `Build`, `TemplateData`) seçip zip'le.
+3. itch.io'da yeni proje oluştur, *Kind of project* olarak **HTML** seç, zip'i yükle ve **This file will be played in the browser** kutusunu işaretle. Pencere boyutu: 1280 × 720.
 
 **Windows (.exe) çıktısı almak**
 
@@ -72,7 +81,7 @@ Assets/
 │   └── SipsakKargo_Game.unity    # Şehir ve oynanış sahnesi
 └── SipsakKargoV34/
     ├── Scripts/                  # Oyun kodu
-    │   ├── GameManager.cs            # Oyun durumu, puan, rekor
+    │   ├── GameManager.cs            # Oyun durumu, puan, kazanma/kaybetme, rekor
     │   ├── DeliveryManager.cs        # Görev, süre, hasar, ödül, bölge ilerlemesi
     │   ├── PlayerCarController.cs    # Araç kontrolü ve fiziği
     │   ├── TrafficCar.cs             # Trafik aracı: şerit, kavşak dönüşü, geçiş önceliği
@@ -84,7 +93,7 @@ Assets/
     │   ├── AudioManager.cs           # Motor, efekt ve müzik
     │   └── KargoInput.cs             # Klavye girişi
     ├── Editor/
-    │   ├── SipsakBuildTool.cs        # Build ayarları ve Windows build menüsü
+    │   ├── SipsakBuildTool.cs        # Build ayarları, Windows ve WebGL build menüsü
     │   └── SipsakKargoSetup.cs       # Şehir sahnesini oluşturan editör aracı
     ├── Art/                      # Sprite'lar
     └── Audio/                    # Ses efektleri ve müzik

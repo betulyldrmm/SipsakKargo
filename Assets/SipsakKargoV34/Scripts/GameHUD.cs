@@ -79,7 +79,7 @@ namespace SipsakKargo.V34
                 float h=delivery.carryingPackage?delivery.packageHealth:100;
                 health.text=delivery.carryingPackage?"Paket dayanıklılığı  %"+Mathf.RoundToInt(h):"Paket yüklenmedi";
                 healthFill.rectTransform.anchorMax=new Vector2(delivery.carryingPackage?h/100:0,1);healthFill.color=Color.Lerp(new Color32(232,91,78,255),mint,h/100);
-                stats.text=$"Puan {game.score}  •  Para ₺{game.money}\nTeslimat {game.completedDeliveries}/{delivery.totalMissions}";
+                stats.text=$"Puan {game.score}  •  Para ₺{game.money}\nTeslimat {game.completedDeliveries}/{delivery.totalMissions}  •  Hak {game.RemainingChances}/{GameManager.MaxFailures}";
                 income.text=delivery.carryingPackage?$"Bu sipariş: ₺{delivery.CurrentCash} (tahmini)\nAzami ₺{delivery.MaxCash}  •  Kayıp ₺{delivery.CurrentLostCash}":"Aktif görev yok";
                 income.color=delivery.carryingPackage&&delivery.CurrentLostCash>0?gold:mint;
                 stage.text=$"{delivery.Region.ToUpper()}  •  GÖREV {Mathf.Min(delivery.missionIndex+1,delivery.totalMissions)}/{delivery.totalMissions}";
@@ -97,14 +97,15 @@ namespace SipsakKargo.V34
                 targetDot.GetComponent<Image>().color=delivery.carryingPackage?gold:new Color32(54,172,255,255);
             }else{
                 var state=game.State;
-                bool main=state==GameManager.GameState.MainMenu, paused=state==GameManager.GameState.Paused, offer=state==GameManager.GameState.MissionOffer, summary=state==GameManager.GameState.DeliverySummary, failed=state==GameManager.GameState.MissionFailed;
-                eyebrow.text=main?"ŞEHİR İÇİ KARGO":paused?"SÜRÜŞ MOLASI":offer?"ŞİPŞAK KARGO DAĞITIM MERKEZİ":summary?"GÖREV SONU":failed?"GÖREV SONU":"TÜM GÖREVLER TAMAMLANDI";
-                heading.text=main?"ŞİPŞAK KARGO":paused?"DURAKLATILDI":offer?"GÖREV PANOSU":summary?"TESLİMAT BAŞARILI":failed?"GÖREV BAŞARISIZ":"TEBRİKLER!";
-                if(main)details.text="Kargo merkezinden paketi al, trafikten kaçın,\nzamanında ve hasarsız teslim et.\nSüre biterse görev başarısız olur.\nGörevler tamamlandıkça yeni mahalleler açılır.\nW A S D / Oklar • SPACE • E • ESC\nEn yüksek puan: "+GameManager.BestScore;
+                bool main=state==GameManager.GameState.MainMenu, paused=state==GameManager.GameState.Paused, offer=state==GameManager.GameState.MissionOffer, summary=state==GameManager.GameState.DeliverySummary, failed=state==GameManager.GameState.MissionFailed, lost=state==GameManager.GameState.GameOver;
+                eyebrow.text=main?"ŞEHİR İÇİ KARGO":paused?"SÜRÜŞ MOLASI":offer?"ŞİPŞAK KARGO DAĞITIM MERKEZİ":summary?"GÖREV SONU":failed?"GÖREV SONU":lost?"OYUN BİTTİ":"TÜM GÖREVLER TAMAMLANDI";
+                heading.text=main?"ŞİPŞAK KARGO":paused?"DURAKLATILDI":offer?"GÖREV PANOSU":summary?"TESLİMAT BAŞARILI":failed?"GÖREV BAŞARISIZ":lost?"KOVULDUN!":"TEBRİKLER!";
+                if(main)details.text="Kargo merkezinden paketi al, trafikten kaçın,\nzamanında ve hasarsız teslim et.\nSüre biterse görev başarısız olur; 3 başarısız\ngörevde oyun biter. 16 teslimatı yaparsan kazanırsın.\nW A S D / Oklar • SPACE • E • ESC\nEn yüksek puan: "+GameManager.BestScore;
                 else if(paused)details.text="Görev süresi ve trafik durduruldu.\nHazır olduğunda sürüşe geri dön.";
                 else if(offer)details.text=$"Görev {delivery.missionIndex+1}/{delivery.totalMissions}: {delivery.Address}\nBölge: {delivery.Region}\nHedef mesafe: {delivery.Distance:0} m   •   Süre sınırı: {delivery.TimeLimit:0} sn\nÖdül: en fazla {delivery.MaxPoints} puan / ₺{delivery.MaxCash}\nÖdül; süre, paket hasarı ve çarpışmaya göre azalır.";
                 else if(summary)details.text=$"{delivery.LastAddress}\nTeslimat süresi: {FormatTime(delivery.LastTime)}\nPaket durumu: %{delivery.LastHealth:0}  •  Çarpışma: {delivery.LastCollisions}\nKazanılan ödül: +{delivery.LastPoints} puan  •  +₺{delivery.LastCash}\n{(delivery.JustUnlocked?"YENİ BÖLGE AÇILDI: "+CityLayout.Regions[delivery.unlockedStage]:"Sonraki görev için kargo merkezine dön.")}";
-                else if(failed)details.text=$"{delivery.LastAddress}\nSüre doldu, paket teslim edilemedi.\nPaket durumu: %{delivery.LastHealth:0}  •  Çarpışma: {delivery.LastCollisions}\nKazanılan ödül: yok\nGörevi tekrar almak için kargo merkezine dön.";
+                else if(failed)details.text=$"{delivery.LastAddress}\nSüre doldu, paket teslim edilemedi.\nPaket durumu: %{delivery.LastHealth:0}  •  Çarpışma: {delivery.LastCollisions}\nKazanılan ödül: yok  •  Kalan hak: {game.RemainingChances}/{GameManager.MaxFailures}\nGörevi tekrar almak için kargo merkezine dön.";
+                else if(lost)details.text=$"Üç teslimat süresinde yapılamadı;\nŞipşak Kargo seni işten çıkardı.\nTeslimat: {game.completedDeliveries}/{delivery.totalMissions}  •  Başarısız görev: {game.failedDeliveries}\nToplam puan: {game.score}  •  Toplam para: ₺{game.money}\nOynanış süresi: {FormatTime(game.elapsed)}\n{RecordLine()}";
                 else details.text=$"Teslimat: {game.completedDeliveries}/{delivery.totalMissions}  •  Başarısız görev: {game.failedDeliveries}\nToplam puan: {game.score}  •  Toplam para: ₺{game.money}\nOynanış süresi: {FormatTime(game.elapsed)}\nSon teslimat: %{delivery.LastHealth:0} paket  •  {FormatTime(delivery.LastTime)}\n{RecordLine()}";
                 primaryText.text=main?"OYUNA BAŞLA":paused?"DEVAM ET":offer?"KABUL ET / PAKETİ YÜKLE (E)":summary||failed?"SÜRÜŞE DÖN":"TEKRAR OYNA";
                 primary.interactable=true;
