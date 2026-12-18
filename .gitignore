@@ -1,0 +1,48 @@
+# ---- Unity'nin kendisinin yeniden oluşturduğu klasörler ----
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# ---- Visual Studio / IDE dosyaları ----
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.vsconfig
+
+# ---- Unity çökme / geçici dosyaları ----
+sysinfo.txt
+crashlytics-build.properties
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# ---- Bu projeye özel: GitHub'a gitmesi gerekmeyenler ----
+/_Arsiv_EskiSurumler/
+/_Indirilenler/
+/_Yedek_*.zip
+/Claude outputs/
+
+# ---- İşletim sistemi ----
+.DS_Store
+Thumbs.db
+desktop.ini
