@@ -9,7 +9,6 @@ namespace SipsakKargo.V34
         public SpriteRenderer arrow;
         void LateUpdate(){
             if(!cam||!player||!delivery||!arrow)return;
-            // UI reference resolution matches screen width. Reserve the actual HUD space.
             float scale=Screen.width/1280f;
             float bottom=Mathf.Min(.22f,72f*scale/Mathf.Max(1,Screen.height));
             float top=Mathf.Min(.35f,164f*scale/Mathf.Max(1,Screen.height));

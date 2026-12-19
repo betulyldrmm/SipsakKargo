@@ -98,7 +98,6 @@ namespace SipsakKargo.V34
             foreach(float y in CityLayout.Horizontal)for(int x=-31;x<=31;x+=2){bool cross=false;foreach(float vx in CityLayout.Vertical)if(Mathf.Abs(x-vx)<3)cross=true;if(!cross)Box("Şerit",new Vector2(x,y),new Vector2(.85f,.10f),line,-16);}
             foreach(float x in CityLayout.Vertical)for(int y=-17;y<=17;y+=2){bool cross=false;foreach(float hy in CityLayout.Horizontal)if(Mathf.Abs(y-hy)<3)cross=true;if(!cross)Box("Şerit",new Vector2(x,y),new Vector2(.10f,.85f),line,-16);}
             foreach(float x in CityLayout.Vertical)foreach(float y in CityLayout.Horizontal){
-                // Kavşak kenarında zebra geçidi
                 for(int j=-3;j<=3;j++){
                     Box("Yaya geçidi",new Vector2(x+j*.52f,y+2.8f),new Vector2(.28f,.56f),C(218,226,215),-15);
                     Box("Yaya geçidi",new Vector2(x+2.8f,y+j*.52f),new Vector2(.56f,.28f),C(218,226,215),-15);
@@ -118,7 +117,6 @@ namespace SipsakKargo.V34
             var go=new GameObject("Kilitli mahalle sınırı • "+CityLayout.Regions[index+1]);go.transform.SetParent(city,false);
             go.transform.position=new Vector3(x,0,0);
             var collider=go.AddComponent<BoxCollider2D>();collider.size=new Vector2(.55f,36.5f);
-            // Engel tek parça collider; yol boyunca görünür turuncu/gri sınır.
             Visual("Sınır çizgisi",tile,new Vector2(x,0),new Vector2(.48f,36f),C(95,69,45),7,go.transform);
             foreach(float y in CityLayout.Horizontal){
                 Visual("Yol kapısı",tile,new Vector2(x,y),new Vector2(.75f,4.8f),C(61,44,40),10,go.transform);

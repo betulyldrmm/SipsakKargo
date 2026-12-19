@@ -22,7 +22,6 @@ namespace SipsakKargo.V34
         public static readonly string[] Regions = {"Çınar Mahallesi","Şehir Merkezi","Sahil Mahallesi"};
         public static int Stage(int mission) => Mathf.Clamp(mission/4,0,2);
         public static readonly float[] GateX={-12f,12f};
-        // Kapı etkileşim alanı açık tarafın yol kenarında: bariyerden üç birim önce.
         public static readonly Vector2[] GatePoints={new Vector2(-15f,-5.65f),new Vector2(9f,-5.65f)};
         public static float OpenRightEdge(int unlockedStage)=>unlockedStage==0?-12f:unlockedStage==1?12f:32f;
         public static Vector2 ClampVehicle(Vector2 p,int unlockedStage) => new Vector2(Mathf.Clamp(p.x,-30.7f,OpenRightEdge(unlockedStage)-1.3f),Mathf.Clamp(p.y,-16.7f,16.7f));

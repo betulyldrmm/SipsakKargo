@@ -5,7 +5,6 @@ using UnityEditor.Build.Reporting;
 using UnityEngine;
 namespace SipsakKargo.V34
 {
-    // Tek tıkla Build Settings düzeltme ve Windows (.exe) çıktısı alma.
     public static class SipsakBuildTool
     {
         static readonly string[] Scenes={"Assets/Scenes/MainMenu.unity","Assets/Scenes/SipsakKargo_Game.unity"};
@@ -41,7 +40,6 @@ namespace SipsakKargo.V34
         }
             const string WebGLDir="Builds/WebGL";
 
-        // itch.io için tarayıcı (WebGL) çıktısı. Sıkıştırma kapalı: itch.io'da ek sunucu ayarı gerektirmez.
         [MenuItem("Şipşak Kargo/3 - WebGL Build Al (itch.io)",false,3)]
         public static void BuildWebGL(){
             if(EditorApplication.isPlayingOrWillChangePlaymode){EditorUtility.DisplayDialog("Şipşak Kargo","Önce Play modunu durdur.","Tamam");return;}

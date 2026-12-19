@@ -8,7 +8,6 @@ using UnityEngine.InputSystem.UI;
 #endif
 namespace SipsakKargo.V34
 {
-    // Ayrı ana menü sahnesi: Oyuna Başla, Nasıl Oynanır, Çıkış ve en yüksek puan.
     public class MainMenu:MonoBehaviour
     {
         public Sprite logo,carA,carB,carC,coinIcon;
@@ -52,9 +51,9 @@ namespace SipsakKargo.V34
             MakeButton(main,"NASIL OYNANIR",new Color32(57,78,91,255),white,new Vector2(-190,104),new Vector2(190,156)).onClick.AddListener(()=>ShowHelp(true));
             var quit=MakeButton(main,"ÇIKIŞ",new Color32(57,78,91,255),white,new Vector2(-190,38),new Vector2(190,90));quit.onClick.AddListener(Quit);
 #if UNITY_WEBGL && !UNITY_EDITOR
-            quit.gameObject.SetActive(false); // Tarayıcıda (itch.io) uygulamadan çıkılamaz.
+            quit.gameObject.SetActive(false);
 #endif
-            Label(main,"Betül Yıldırım  •  Mukadder Bölükbaşı — Kırklareli Üniversitesi\nGörsel/ses: Kenney.nl (CC0) • Müzik: Pixabay • Motor/çarpışma: Freesound (lhermanns, kevp888)",13,muted,Vector2.zero,new Vector2(1,0),new Vector2(10,2),new Vector2(-10,34));
+            Label(main,"Görsel/ses: Kenney.nl (CC0) • Müzik: Pixabay • Motor/çarpışma: Freesound (lhermanns, kevp888)",13,muted,Vector2.zero,new Vector2(1,0),new Vector2(10,2),new Vector2(-10,34));
 
             help=Rect("Nasıl oynanır",root,new Vector2(.5f,.5f),new Vector2(.5f,.5f),new Vector2(-380,-260),new Vector2(380,270));
             Fill(help,panel);
@@ -81,7 +80,6 @@ namespace SipsakKargo.V34
             ShowHelp(false);
         }
         void BuildStreet(RectTransform root){
-            // Menü arka planında akan küçük bir şehir yolu.
             var street=Rect("Yol",root,new Vector2(0,0),new Vector2(1,0),new Vector2(0,30),new Vector2(0,150));Fill(street,road);
             for(int i=0;i<16;i++){float u=i/16f;Fill(Rect("Şerit",street,new Vector2(u+.01f,.48f),new Vector2(u+.045f,.52f),Vector2.zero,Vector2.zero),new Color32(229,210,146,255));}
             var top=Rect("Yol üst",root,new Vector2(0,1),new Vector2(1,1),new Vector2(0,-120),new Vector2(0,-10));Fill(top,road);
@@ -89,7 +87,6 @@ namespace SipsakKargo.V34
             movers=new RectTransform[sprites.Length];moverSpeed=new float[sprites.Length];
             for(int i=0;i<sprites.Length;i++){
                 bool lower=i%2==0;var parent=lower?street:top;
-                // Kenney Pixel Vehicle Pack araçları yandan çizilmiştir (sağa bakar); sola gidenler aynalanır.
                 var r=Rect("Araç",parent,new Vector2(0,.5f),new Vector2(0,.5f),new Vector2(-40,-26),new Vector2(40,26));
                 var im=Fill(r,Color.white);im.sprite=sprites[i];im.preserveAspect=true;
                 r.localScale=new Vector3(lower?1:-1,1,1);

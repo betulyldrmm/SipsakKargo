@@ -7,12 +7,9 @@ namespace SipsakKargo.V34
         public const string MenuScene="MainMenu";
         public const string GameScene="SipsakKargo_Game";
         const string BestScoreKey="SipsakKargo_BestScore";
-        // Ana menü sahnesinden "Oyuna Başla" ile gelindiğinde oyun doğrudan başlar.
         public static bool StartImmediately;
         public static GameManager Instance;
         public enum GameState { MainMenu, Playing, Paused, MissionOffer, DeliverySummary, MissionFailed, Results, GameOver }
-        // Kaybetme koşulu: GDD'deki gibi süre bitince yalnızca o görev başarısız olur;
-        // ancak toplam MaxFailures görev başarısız olursa oyun kaybedilir (kargo şirketi sürücüyü işten çıkarır).
         public const int MaxFailures=3;
         public int RemainingChances=>Mathf.Max(0,MaxFailures-failedDeliveries);
         public GameState State { get; private set; }=GameState.MainMenu;
@@ -76,7 +73,6 @@ namespace SipsakKargo.V34
         }
         public void ReturnToMenu(){
             if(State!=GameState.Results&&State!=GameState.GameOver&&State!=GameState.MainMenu)SaveRecord();
-            // Ana menü sahnesi build'de varsa ona dön; sahne tek başına açıldıysa sahne içi menüyü göster.
             if(Application.CanStreamedLevelBeLoaded(MenuScene)){Time.timeScale=1;SceneManager.LoadScene(MenuScene);}
             else SetState(GameState.MainMenu);
         }

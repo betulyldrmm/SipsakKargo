@@ -110,7 +110,6 @@ namespace SipsakKargo.V34
                 primaryText.text=main?"OYUNA BAŞLA":paused?"DEVAM ET":offer?"KABUL ET / PAKETİ YÜKLE (E)":summary||failed?"SÜRÜŞE DÖN":"TEKRAR OYNA";
                 primary.interactable=true;
                 secondary.gameObject.SetActive(!main);secondaryText.text=offer?"VAZGEÇ (ESC)":"ANA MENÜ";
-                // Game Icons: duraklatmada duraklat ikonu, ana menü butonunda ev ikonu.
                 cardIcon.sprite=paused&&pauseIcon!=null?pauseIcon:logo;
                 secondaryIcon.enabled=!offer&&homeIcon!=null;
             }

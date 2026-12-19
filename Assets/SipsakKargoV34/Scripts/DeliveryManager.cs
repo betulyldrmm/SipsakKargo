@@ -1,9 +1,6 @@
 using UnityEngine;
 namespace SipsakKargo.V34
 {
-    // GDD'ye göre teslimat döngüsü:
-    // depoda görev panosu -> paket yüklenir -> süre/hasar başlar -> hedefte durup E ile teslim -> ödül.
-    // Süre biterse yalnızca o görev başarısız olur. Görevler tamamlandıkça yeni mahalleler otomatik açılır.
     public class DeliveryManager : MonoBehaviour
     {
         public static DeliveryManager Instance;
@@ -32,7 +29,6 @@ namespace SipsakKargo.V34
         public int CurrentPoints=>carryingPackage?CalculatePoints(timeLeft,packageHealth,Collisions,BaseReward):0;
         public int CurrentCash=>carryingPackage?CalculateCash(CurrentPoints):0;
         public int CurrentLostCash=>carryingPackage?Mathf.Max(0,MaxCash-CurrentCash):0;
-        // Ödül: kalan süre + kalan paket sağlığı + bölge bonusu - çarpışma cezası.
         public static int CalculatePoints(float seconds,float health,int collisions,int bonus)
           =>Mathf.Max(10,Mathf.RoundToInt(Mathf.Max(0,seconds)*2+Mathf.Clamp(health,0,100)*3+bonus-Mathf.Max(0,collisions)*8));
         public static int CalculateCash(int points)=>Mathf.Max(10,points/5);
@@ -66,7 +62,6 @@ namespace SipsakKargo.V34
             if(Time.frameCount!=blockedFrame&&KargoInput.Interact)TryInteract();
         }
         void FailMission(){
-            // GDD: sürenin bitmesi görev başarısızlığına yol açar. Paket depoya iade edilir, görev tekrar alınabilir.
             var gm=GameManager.Instance;
             LastAddress=Address;LastRegion=Region;LastHealth=packageHealth;LastCollisions=Collisions;LastTime=acceptedLimit;
             carryingPackage=false;RemovePackage();RefreshMarkers();
@@ -87,7 +82,6 @@ namespace SipsakKargo.V34
             gm.AddReward(LastPoints,LastCash);
             carryingPackage=false;RemovePackage();missionIndex++;
             if(AudioManager.Instance)AudioManager.Instance.PlayDelivery();
-            // GDD: görevler tamamlandıkça daha uzak mahallelerde yeni görevler açılır.
             int stageNow=CityLayout.Stage(Mathf.Min(missionIndex,totalMissions-1));
             JustUnlocked=missionIndex<totalMissions&&stageNow>unlockedStage;
             if(JustUnlocked)unlockedStage=stageNow;
@@ -115,7 +109,6 @@ namespace SipsakKargo.V34
             if(loadedPackage){loadedPackage.SetActive(false);Destroy(loadedPackage);}
             loadedPackage=null;
         }
-        // GDD: çarpma şiddetine göre dayanıklılık düşer ve görev sonu ödülünü etkiler.
         public void ApplyDamage(float amount){
             if(!carryingPackage)return;
             Collisions++;packageHealth=Mathf.Clamp(packageHealth-amount,0,100);
@@ -125,7 +118,6 @@ namespace SipsakKargo.V34
         void RefreshMarkers(){
             SetMarker(depot,!carryingPackage&&missionIndex<totalMissions,new Color(.16f,.74f,1));
             if(gateBarriers!=null)for(int i=0;i<gateBarriers.Length;i++)if(gateBarriers[i])gateBarriers[i].SetActive(i>=unlockedStage);
-            // Bölge kapıları satın alınmaz; yalnızca kilitli sınırı gösteren işaret olarak kalır.
             if(gatePoints!=null)for(int i=0;i<gatePoints.Length;i++){
                 if(!gatePoints[i])continue;
                 gatePoints[i].gameObject.SetActive(i>=unlockedStage);
