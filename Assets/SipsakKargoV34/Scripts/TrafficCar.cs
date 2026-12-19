@@ -19,7 +19,10 @@ namespace SipsakKargo.V34
         Vector2 turnDir;
         float turnAt;
         public bool Waiting {get;private set;}
-        void Awake(){rb=GetComponent<Rigidbody2D>();}
+        // Aynı anda kavşağa gelen araçlardan hangisinin önce geçeceğini belirleyen sıra numarası.
+        static int nextUid;
+        int uid;
+        void Awake(){rb=GetComponent<Rigidbody2D>();uid=++nextUid;}
         void OnEnable(){All.Add(this);}
         void OnDisable(){All.Remove(this);}
         Vector2 Dir=>direction.normalized;
@@ -77,7 +80,7 @@ namespace SipsakKargo.V34
                 if(InBox(o.rb.position,ix,iy))return true;
                 // Aynı anda bekleme çizgisine gelen dik araçlardan yalnızca biri geçer.
                 if(o.NextNode(o.rb.position,out int ox,out int oy,out float oa)&&ox==ix&&oy==iy&&
-                   oa-Box<StopGap&&!InBox(o.rb.position,ix,iy)&&!o.Waiting&&o.GetInstanceID()<GetInstanceID())return true;
+                   oa-Box<StopGap&&!InBox(o.rb.position,ix,iy)&&!o.Waiting&&o.uid<uid)return true;
             }
             return false;
         }
