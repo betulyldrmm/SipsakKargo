@@ -53,7 +53,6 @@ namespace SipsakKargo.V34
 #if UNITY_WEBGL && !UNITY_EDITOR
             quit.gameObject.SetActive(false);
 #endif
-            Label(main,"Görsel/ses: Kenney.nl (CC0) • Müzik: Pixabay • Motor/çarpışma: Freesound (lhermanns, kevp888)",13,muted,Vector2.zero,new Vector2(1,0),new Vector2(10,2),new Vector2(-10,34));
 
             help=Rect("Nasıl oynanır",root,new Vector2(.5f,.5f),new Vector2(.5f,.5f),new Vector2(-380,-260),new Vector2(380,270));
             Fill(help,panel);
