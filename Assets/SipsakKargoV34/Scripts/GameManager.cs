@@ -12,11 +12,14 @@ namespace SipsakKargo.V34
         public enum GameState { MainMenu, Playing, Paused, MissionOffer, DeliverySummary, MissionFailed, Results, GameOver }
         public const int MaxFailures=3;
         public int RemainingChances=>Mathf.Max(0,MaxFailures-failedDeliveries);
+        public const int MaxDamaged=3;
+        public int RemainingDamage=>Mathf.Max(0,MaxDamaged-damagedPackages);
+        public bool LostByDamage {get;private set;}
         public GameState State { get; private set; }=GameState.MainMenu;
         public PlayerCarController player;
         public DeliveryManager delivery;
         public TrafficSpawner traffic;
-        public int score,money,completedDeliveries,failedDeliveries;
+        public int score,money,completedDeliveries,failedDeliveries,damagedPackages;
         public float elapsed;
         public string statusMessage;
         public static int BestScore=>PlayerPrefs.GetInt(BestScoreKey,0);
@@ -36,7 +39,7 @@ namespace SipsakKargo.V34
         }
         void SetState(GameState next){State=next;Time.timeScale=next==GameState.Playing?1:0;}
         public void StartGame(){
-            score=money=completedDeliveries=failedDeliveries=0;elapsed=0;NewRecord=false;
+            score=money=completedDeliveries=failedDeliveries=damagedPackages=0;elapsed=0;NewRecord=false;LostByDamage=false;
             player.ResetCar();traffic.ResetTraffic();delivery.ResetRun();
             statusMessage="Mavi kargo merkezinde dur ve E ile görev panosunu aç.";
             SetState(GameState.Playing);
@@ -58,9 +61,10 @@ namespace SipsakKargo.V34
         }
         public void AddReward(int points,int cash){score+=points;money+=cash;completedDeliveries++;}
         public void ShowDeliverySummary(){SetState(GameState.DeliverySummary);}
-        public void MissionFailed(){
-            failedDeliveries++;
-            if(failedDeliveries>=MaxFailures){statusMessage="Üç teslimat başarısız oldu.";SaveRecord();SetState(GameState.GameOver);}
+        public void MissionFailed(bool packageDestroyed){
+            if(packageDestroyed)damagedPackages++;else failedDeliveries++;
+            if(damagedPackages>=MaxDamaged){LostByDamage=true;statusMessage="Üç paket ağır hasar gördü.";SaveRecord();SetState(GameState.GameOver);}
+            else if(failedDeliveries>=MaxFailures){LostByDamage=false;statusMessage="Üç teslimat süresinde yapılamadı.";SaveRecord();SetState(GameState.GameOver);}
             else SetState(GameState.MissionFailed);
         }
         public void Finish(){

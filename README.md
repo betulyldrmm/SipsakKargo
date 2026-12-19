@@ -13,8 +13,8 @@
 - Tek oyunculu, görev ve ilerleme tabanlı oynanış
 - Yukarıdan görünümlü 2D piksel sanat şehir haritası ve akıcı araç kontrolü
 - Her görev için geri sayım süresi; süre biterse görev başarısız olur ve tekrar alınabilir
-- **Kazanma:** 16 teslimatın hepsini tamamlamak • **Kaybetme:** 3 görevin başarısız olması
-- Çarpma şiddetine göre azalan paket dayanıklılığı; hasar görev sonu ödülünü düşürür
+- **Kazanma:** 16 teslimatın hepsini tamamlamak • **Kaybetme:** 3 görevin süresinin dolması ya da 3 paketin ağır hasar görmesi
+- Çarpma şiddetine göre azalan paket dayanıklılığı; hasar görev sonu ödülünü düşürür, %0 olursa paket kullanılamaz
 - Şeritleri takip eden, kavşaklarda dönen ve geçiş önceliğine uyan dinamik trafik
 - Kalan süre, paket sağlığı ve çarpışma sayısına göre puan ve oyun içi para
 - Üç mahalle (Çınar, Şehir Merkezi, Sahil) ve 16 teslimat adresi; görevler tamamlandıkça daha uzak ve yoğun trafikli mahalleler açılır
@@ -30,7 +30,7 @@
 5. Sarı **teslimat noktasında** dur ve **E** ile paketi teslim et.
 6. Görev sonu panelinde teslimat süresini, paket durumunu ve kazandığın ödülü gör, sonraki göreve geç.
 
-**Kazanma ve kaybetme:** 16 teslimatın hepsini yaparsan oyunu kazanırsın. Süre biterse o görev başarısız olur ve depodan tekrar alınabilir; toplam **3 görev başarısız olursa** oyun biter.
+**Kazanma ve kaybetme:** 16 teslimatın hepsini yaparsan oyunu kazanırsın. Süre biterse ya da paketin dayanıklılığı %0 olursa o görev başarısız olur ve depodan tekrar alınabilir. **3 görevin süresi dolarsa** ya da **3 paket ağır hasar görürse** oyun biter.
 
 ## Kontroller
 

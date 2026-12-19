@@ -68,8 +68,8 @@ namespace SipsakKargo.V34
                 "• Trafik araçlarına ve binalara çarpma; çarpışmalar paketi hasarlar ve ödülü azaltır.\n"+
                 "• Hedef teslimat alanında aracını durdur ve E ile paketi teslim et.\n"+
                 "• Ödül; kalan süre, paket sağlığı ve çarpışma sayısına göre hesaplanır.\n"+
-                "• Süre biterse görev başarısız olur; görevi depodan tekrar alabilirsin.\n"+
-                "• KAZANMA: 16 teslimatın hepsini tamamla.  KAYBETME: 3 görev başarısız olursa kovulursun.\n"+
+                "• Süre biterse ya da paketin dayanıklılığı %0 olursa görev başarısız olur; görevi depodan tekrar alabilirsin.\n"+
+                "• KAZANMA: 16 teslimatın hepsini tamamla.  KAYBETME: 3 görevin süresi dolarsa ya da 3 paket ağır hasar görürse kovulursun.\n"+
                 "• Görevler tamamlandıkça daha uzak mahalleler ve yoğun trafikli rotalar açılır.\n\n"+
                 "KONTROLLER\n"+
                 "W / ↑ : Gaz     S / ↓ : Fren / Geri vites     A D / ← → : Direksiyon\n"+

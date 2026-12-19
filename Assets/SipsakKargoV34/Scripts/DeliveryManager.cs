@@ -61,12 +61,14 @@ namespace SipsakKargo.V34
             }
             if(Time.frameCount!=blockedFrame&&KargoInput.Interact)TryInteract();
         }
-        void FailMission(){
+        public bool LastFailWasDamage {get;private set;}
+        void FailMission(bool packageDestroyed=false){
             var gm=GameManager.Instance;
-            LastAddress=Address;LastRegion=Region;LastHealth=packageHealth;LastCollisions=Collisions;LastTime=acceptedLimit;
+            LastAddress=Address;LastRegion=Region;LastHealth=packageHealth;LastCollisions=Collisions;LastTime=acceptedLimit-timeLeft;
+            LastFailWasDamage=packageDestroyed;
             carryingPackage=false;RemovePackage();RefreshMarkers();
-            gm.statusMessage="Süre doldu! Görevi yeniden almak için depoya dön.";
-            gm.MissionFailed();
+            gm.statusMessage=packageDestroyed?"Paket ağır hasar gördü! Görevi yeniden almak için depoya dön.":"Süre doldu! Görevi yeniden almak için depoya dön.";
+            gm.MissionFailed(packageDestroyed);
         }
         void TryInteract(){
             var gm=GameManager.Instance;
@@ -112,7 +114,8 @@ namespace SipsakKargo.V34
         public void ApplyDamage(float amount){
             if(!carryingPackage)return;
             Collisions++;packageHealth=Mathf.Clamp(packageHealth-amount,0,100);
-            GameManager.Instance.statusMessage=packageHealth<=0?"Paket ağır hasarlı! Ödül en düşük seviyeye indi.":"Çarpışma! Paket hasar aldı, ödül azaldı.";
+            if(packageHealth<=0){FailMission(true);return;}
+            GameManager.Instance.statusMessage="Çarpışma! Paket hasar aldı, ödül azaldı.";
         }
         public bool IsRegionUnlocked(int region)=>region<=unlockedStage;
         void RefreshMarkers(){
